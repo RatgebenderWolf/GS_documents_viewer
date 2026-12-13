@@ -1,0 +1,158 @@
+# Zentrale Konfiguration des Dokumentenportals.
+#
+# Lokale Anpassungen (z. B. Pfad zu den ECHTEN Dokumenten) gehören in
+#   config/app.config.local.yaml
+# Diese Datei wird mit dieser hier zusammengeführt und ist per .gitignore
+# von Git ausgeschlossen. Vorlage: config/app.config.local.example.yaml
+#
+# Relative Pfade beziehen sich auf das Projektverzeichnis.
+
+# Name der App (Arbeitstitel), erscheint in Kopfzeile und Browser-Tab.
+appName: "GS Handbuch"
+
+server:
+  host: 127.0.0.1     # 0.0.0.0 = auch im lokalen Netz erreichbar (Tablet/Smartphone)
+  port: 3000
+
+data:
+  # Ordner mit Word-Dateien, PDFs und Videos (Unterordner werden mit eingelesen).
+  documentsDir: ./data/sample/documents
+  # Metadaten-Export der SharePoint-Bibliothek (.csv oder .xlsx).
+  metadataFile: ./data/sample/metadata.csv
+  # Hier entstehen PDFs, Suchindex und Vorschaubilder. Nie committen.
+  cacheDir: ./cache
+  # Zusätzlich Dokumenteigenschaften aus den Word-Dateien lesen.
+  # Bei Widersprüchen gilt der Export.
+  readDocProperties: true
+
+conversion:
+  # Befehl für LibreOffice (headless). Unter Windows z. B.
+  # "C:/Program Files/LibreOffice/program/soffice.exe"
+  soffice: soffice
+  ffmpeg: ffmpeg
+  # Wie viele Umwandlungen gleichzeitig laufen.
+  concurrency: 2
+  # Zeitlimit pro Dokument in Sekunden.
+  timeoutSeconds: 120
+
+# Zuordnung: Feld der App -> Spaltenname im Export.
+#   column:    Spaltenname im Export (Groß-/Kleinschreibung egal)
+#   docProp:   Name der Word-Dokumenteigenschaft (benutzerdefiniert oder
+#              Standard: title, subject, keywords, ...), optional
+#   multi:     Trennzeichen (regulärer Ausdruck) für mehrere Werte, optional
+# Weitere Felder können ergänzt werden; sie erscheinen dann als Metadaten.
+mapping:
+  file:          { column: "Name" }
+  path:          { column: "Pfad" }
+  docId:         { column: "Dokumentnummer", docProp: "Dokumentnummer" }
+  title:         { column: "Titel", docProp: "title" }
+  language:      { column: "Sprache", docProp: "Sprache" }
+  category:      { column: "Dokumentart", docProp: "Dokumentart" }
+  mediaType:     { column: "Medientyp" }
+  workplaces:    { column: "Arbeitsplatz", docProp: "Arbeitsplatz", multi: ";#|;" }
+  productGroups: { column: "Produktgruppe", docProp: "Produktgruppe", multi: ";#|;" }
+  products:      { column: "Produkt", docProp: "Produkt", multi: ";#|;" }
+  version:       { column: "Version", docProp: "Version" }
+  status:        { column: "Status", docProp: "Status" }
+  modified:      { column: "Geändert" }
+  validFrom:     { column: "Gültig ab", docProp: "GueltigAb" }
+
+# Welche Einträge sind Hauptversionen? Nur diese werden angezeigt.
+# Beide Bedingungen gelten zusammen, sofern das jeweilige Feld vorhanden ist.
+majorVersion:
+  allowedStatus: ["Veröffentlicht", "Freigegeben", "Published", "Approved"]
+  versionPattern: "^\\d+\\.0+$"
+
+# Sprachen der Dokumente: Normalisierung von Werten aus dem Export auf Codes.
+languages:
+  aliases:
+    de: ["de", "deutsch", "german", "de-de", "de-at"]
+    en: ["en", "englisch", "english", "en-us", "en-gb"]
+    fr: ["fr", "französisch", "franzoesisch", "french", "français"]
+    cs: ["cs", "tschechisch", "czech", "čeština", "cz"]
+    pl: ["pl", "polnisch", "polish", "polski"]
+  labels:
+    de: "Deutsch"
+    en: "English"
+    fr: "Français"
+    cs: "Čeština"
+    pl: "Polski"
+  # Ausweichreihenfolge, wenn die Fassung in der Oberflächensprache fehlt.
+  fallback: ["en", "de"]
+  # Wenn im Export keine Sprache steht: aus dem Dateinamen (z. B. "..._EN.docx").
+  fileNamePattern: "[_\\- ]([A-Za-z]{2})\\.[^.]+$"
+
+# Filter in der angegebenen Reihenfolge.
+facets: [category, mediaType, workplaces, productGroups, products, language]
+
+# Reihenfolge der Kategorien. Werte aus den Metadaten, die hier fehlen,
+# werden alphabetisch angehängt. Die Liste ist also nicht abschließend.
+categories:
+  - Qualitätsstandard
+  - Sanierungsanleitung
+  - Verpackungsanleitung
+  - Inspektionsanleitung
+  - Qualitätscheck Yard
+  - Videos
+  - Auslieferung
+  - Verpackungsmaterial
+  - Sicherheitsunterweisung
+  - Niederlassung
+  - Ausstattung
+  - Betriebsanleitung
+  - Montageanleitung
+  - Umbauanleitung
+  - Produktdatenblatt
+  - Schaltplan
+  - Allgemeine Infos
+
+# Optionale Übersetzungen von Metadaten-Werten für die Oberfläche.
+valueLabels:
+  en:
+    Qualitätsstandard: "Quality standard"
+    Sanierungsanleitung: "Repair instructions"
+    Verpackungsanleitung: "Packaging instructions"
+    Inspektionsanleitung: "Inspection instructions"
+    Qualitätscheck Yard: "Yard quality check"
+    Videos: "Videos"
+    Auslieferung: "Delivery"
+    Verpackungsmaterial: "Packaging material"
+    Sicherheitsunterweisung: "Safety briefing"
+    Niederlassung: "Branch"
+    Ausstattung: "Equipment"
+    Betriebsanleitung: "Operating instructions"
+    Montageanleitung: "Assembly instructions"
+    Umbauanleitung: "Conversion instructions"
+    Produktdatenblatt: "Product data sheet"
+    Schaltplan: "Circuit diagram"
+    Allgemeine Infos: "General information"
+    Wareneingang: "Goods receipt"
+    Reinigung: "Cleaning"
+    Sanierung Rahmenschalung: "Framed formwork repair"
+    Plattentausch: "Sheet replacement"
+    Schweißplatz: "Welding station"
+    Lackierung: "Painting"
+    Kommissionierung und Versand: "Picking and dispatch"
+    Wandschalung: "Wall formwork"
+    Deckenschalung: "Floor formwork"
+    Traggerüste: "Shoring"
+    Kletterschalung: "Climbing formwork"
+    Schalungsträger: "Formwork beams"
+    document: "Document"
+    video: "Video"
+  de:
+    document: "Dokument"
+    video: "Video"
+
+# Als "neu/geändert" markieren, wenn in den letzten X Tagen geändert.
+newDays: 30
+
+# Buttons zu externen Zielen (Startseite und Kopfzeile).
+# icon: news | link | book | tool | mail | phone
+externalLinks:
+  - label: { de: "GS News", en: "GS News" }
+    url: "https://example.sharepoint.com/sites/gs-news"
+    icon: news
+  - label: { de: "Intranet", en: "Intranet" }
+    url: "https://example.com/intranet"
+    icon: link

@@ -1,0 +1,48 @@
+/*
+ * DESIGN-TOKENS – zentrale Stelle für das Corporate Design.
+ *
+ * Alle Werte hier sind PLATZHALTER, bis Doka-Farbwerte, Schrift und Logo
+ * vorliegen (offener Punkt 3 in docs/requirements.md). Nur diese Datei
+ * anpassen; die übrigen Styles verwenden ausschließlich diese Variablen.
+ *
+ * Schrift: Eine Hausschrift als Datei unter web/public/fonts/ ablegen und
+ * hier per @font-face einbinden – nie von einem externen Server laden.
+ */
+:root {
+  /* Marke */
+  --brand: #ffd400;            /* Akzent (Platzhalter) */
+  --brand-strong: #e0b800;
+  --on-brand: #1a1a1a;         /* Text auf Akzentfarbe */
+  --chrome: #2d2d2d;           /* Kopfzeile (Platzhalter) */
+  --on-chrome: #ffffff;
+
+  /* Flächen und Text – hohe Kontraste für Hallenumgebung */
+  --bg: #f2f2ef;
+  --surface: #ffffff;
+  --surface-muted: #e9e8e3;
+  --text: #1a1a1a;
+  --text-muted: #555550;
+  --border: #c9c8c2;
+  --focus: #0057b8;
+  --link: #0050a8;
+
+  /* Status */
+  --new: #0a7a3c;
+  --warn-bg: #fff4c2;
+  --warn-text: #5c4500;
+  --error: #b00020;
+  --mark-bg: #ffe866;
+
+  /* Typografie */
+  --font: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-size: 17px;
+  --line: 1.5;
+
+  /* Form */
+  --radius: 6px;
+  --radius-lg: 10px;
+  --touch: 46px;               /* Mindesthöhe für Bedienelemente */
+  --gap: 16px;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.08), 0 2px 8px rgba(0, 0, 0, 0.06);
+  --max-width: 1360px;
+}

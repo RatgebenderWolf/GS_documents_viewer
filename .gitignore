@@ -1,0 +1,23 @@
+# Abhängigkeiten / Build
+node_modules/
+web/dist/
+*.tsbuildinfo
+
+# Erzeugte Dateien (PDFs, Suchindex, Vorschaubilder, Videos) – NIE committen
+cache/
+
+# Echte Dokumente – NIE committen (siehe README, Abschnitt "Echte Dokumente")
+data/real/
+data/*
+!data/sample/
+
+# Lokale Konfiguration (enthält Pfade zu echten Dokumenten)
+config/*.local.yaml
+.env
+.env.*
+
+# Sonstiges
+.DS_Store
+*.log
+~$*
+.~lock.*

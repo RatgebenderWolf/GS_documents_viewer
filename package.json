@@ -1,0 +1,44 @@
+{
+  "name": "gs-documents-viewer",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Dokumentenportal für Niederlassungen (Prototyp)",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n server,web -c blue,green \"tsx watch server/src/index.ts\" \"vite --config web/vite.config.ts\"",
+    "build": "vite build --config web/vite.config.ts",
+    "server": "tsx server/src/index.ts",
+    "start": "npm run build && npm run server",
+    "sample": "tsx scripts/generate-sample.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "tsx --test server/test/*.test.ts"
+  },
+  "dependencies": {
+    "@fastify/static": "^11.0.0",
+    "better-sqlite3": "^13.2.0",
+    "chokidar": "^6.0.1",
+    "csv-parse": "^7.0.3",
+    "fastify": "^5.12.9",
+    "jszip": "^3.10.2",
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "concurrently": "^10.1.0",
+    "docx": "^9.16.2",
+    "pdfjs-dist": "^6.5.438",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2"
+  }
+}

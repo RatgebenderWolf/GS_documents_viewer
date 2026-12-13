@@ -1,0 +1,16 @@
+# Vorlage für lokale Einstellungen.
+# Kopieren nach: config/app.config.local.yaml  (ist von Git ausgeschlossen)
+# Nur die Werte eintragen, die von app.config.yaml abweichen.
+
+data:
+  # Echte Dokumente: Ordner außerhalb des Projekts ODER unter ./data/real/
+  documentsDir: "/pfad/zu/den/echten/dokumenten"
+  metadataFile: "/pfad/zum/sharepoint-export.csv"
+  # Eigener Cache für echte Daten, damit Beispiel- und Echtdaten getrennt bleiben.
+  cacheDir: ./cache/real
+
+# server:
+#   host: 0.0.0.0   # im lokalen Netz für Tablet/Smartphone freigeben
+
+# mapping:
+#   docId: { column: "Doc-Nr." }   # falls die Spalte anders heißt
